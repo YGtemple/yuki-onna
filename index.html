@@ -424,7 +424,7 @@ function go(i){
   document.querySelector('.notes').scrollTop=0;
 }
 $('#prev').onclick=()=>go(cur-1);$('#sidePrev').onclick=()=>go(cur-1);
-$('#next').onclick=()=>go(cur+1);$('#sideNext').onclick=()=>go(cur+1);
+const fwd=()=>go(cur===slides.length-1?0:cur+1);$('#next').onclick=fwd;$('#sideNext').onclick=()=>go(cur+1);
 function showNotes(v){notes.hidden=!v;$('#scriptBtn').setAttribute('aria-pressed',String(v))}
 $('#scriptBtn').onclick=()=>showNotes(notes.hidden);
 $('.notes .close').onclick=()=>showNotes(false);
@@ -445,7 +445,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='f')fsBtn.click();
   else if(k==='home')go(0);
   else if(k==='end')go(slides.length-1);
-  else if(k==='arrowright'||k==='pagedown'||(k===' '&&!e.target.closest('button,a')))go(cur+1);
+  else if(k==='arrowright'||k==='pagedown'||(k===' '&&!e.target.closest('button,a')))fwd();
   else if(k==='arrowleft'||k==='pageup')go(cur-1);
   else return;
   e.preventDefault();
